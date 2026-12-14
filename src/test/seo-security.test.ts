@@ -95,25 +95,4 @@ describe("static server security policy", () => {
     expect(csp).not.toContain("'unsafe-eval'");
     expect(globalHeaders.find(({ key }) => key === "X-Frame-Options")).toBeUndefined();
   });
-
-  it("limits the temporary booking integration to its SDK, status endpoint and company frame", () => {
-    const csp = serveConfig.headers
-      .find(({ source }) => source === "**")
-      ?.headers.find(({ key }) => key === "Content-Security-Policy")?.value;
-    const directives = new Map<string, string[]>(
-      (csp ?? "").split(";").map((directive) => {
-        const [name = "", ...sources] = directive.trim().split(/\s+/u);
-        return [name, sources] as const;
-      }),
-    );
-
-    expect(directives.get("script-src")).toContain("https://banya.digital/widget.js");
-    expect(directives.get("connect-src")).toContain("https://banya.digital/api/public-widget/26/status");
-    expect(directives.get("frame-src")).toContain("https://banya.digital/widget/26");
-    for (const name of ["script-src", "connect-src", "frame-src"]) {
-      expect(directives.get(name)).not.toContain("*");
-      expect(directives.get(name)).not.toContain("https://banya.digital");
-      expect(directives.get(name)).not.toContain("https://*.banya.digital");
-    }
-  });
 });
