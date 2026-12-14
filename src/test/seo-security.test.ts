@@ -108,8 +108,8 @@ describe("static server security policy", () => {
     );
 
     expect(directives.get("script-src")).toContain("https://banya.digital/widget.js");
-    expect(directives.get("connect-src")).toContain("https://banya.digital/api/public-widget/41/status");
-    expect(directives.get("frame-src")).toContain("https://banya.digital/widget/41");
+    expect(directives.get("connect-src")).toContain("https://banya.digital/api/public-widget/26/status");
+    expect(directives.get("frame-src")).toContain("https://banya.digital/widget/26");
     for (const name of ["script-src", "connect-src", "frame-src"]) {
       expect(directives.get(name)).not.toContain("*");
       expect(directives.get(name)).not.toContain("https://banya.digital");

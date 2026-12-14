@@ -1,4 +1,4 @@
-// Temporary integration for comparing the same company and SDK with the WordPress site.
+// Temporary integration for comparing the same company and SDK with the admin link.
 // Keep this script until the owner requests its removal.
 (function () {
   "use strict";
@@ -8,7 +8,7 @@
   }
 
   new window.BanyaBookingWidget({
-    companyId: 41,
+    companyId: 26,
     button: "Забронировать время",
     position: "bottom-right",
   });
